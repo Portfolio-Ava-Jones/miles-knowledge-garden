@@ -14,7 +14,7 @@ A nonprofit knowledge intelligence portfolio application for the fictional **Mer
 
 ## Not implemented yet
 
-Database persistence, sign-in, role checks, document creation/editing/uploading/publishing/archiving, chunk indexing, semantic retrieval, live model calls, database-backed conversation threads, feedback recording, evaluation execution and usage analytics. These depend on service approval; profile needs are also undecided. Conversation choices: **separate conversations with database persistence**.
+Database persistence, user profiles, sign-in, role checks, document creation/editing/uploading/publishing/archiving, chunk indexing, semantic retrieval, live model calls, database-backed conversation threads, feedback recording, evaluation execution and usage analytics. These depend on service approval. User profiles are required. Conversation choices: **separate conversations with database persistence**.
 
 ## Development
 

@@ -78,8 +78,8 @@ function Settings() {
               ],
               [
                 "User profiles",
-                "Decision required",
-                "Confirm whether display names, roles, avatars or preferences are needed before sign-in is built.",
+                "Awaiting setup",
+                "User profiles are selected. Sign-in and saved profile information await service approval.",
               ],
             ].map(([title, status, description]) => (
               <div key={title} className="flex justify-between gap-5">

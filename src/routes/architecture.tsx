@@ -93,7 +93,7 @@ function Architecture() {
           [
             "Next implementation phase",
             "Awaiting approval",
-            "Approve usage-billed Cloud and AI services and decide profile needs. Then implement persistent documents and access controls, separate database-saved conversations, source-aware retrieval, grounded streaming, feedback and evaluation execution. Verify with actual stored activity before reporting performance.",
+            "Approve usage-billed Cloud and AI services. User profiles and separate database-saved conversations are selected. Then implement profiles, persistent documents and access controls, conversation history, source-aware retrieval, grounded streaming, feedback and evaluation execution. Verify with actual stored activity before reporting performance.",
           ],
         ].map(([title, status, text]) => (
           <section className="border-t border-border pt-6" key={title}>

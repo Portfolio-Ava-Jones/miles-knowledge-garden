@@ -4,6 +4,7 @@
 - [x] Twelve synthetic knowledge documents, search and document reading
 - [x] Thirty pending evaluation cases and architecture documentation
 - [x] Verify navigation, library search, document reading, themes and mobile layout
-- [ ] Database persistence and administrative document workflows — awaiting service approval and profile choice
-- [ ] Grounded streaming AI with separate, database-saved conversation URLs — awaiting service approval and profile choice
+- [x] Confirm user profiles are required and update configuration status
+- [ ] Database persistence, user profiles and administrative document workflows — awaiting service approval
+- [ ] Grounded streaming AI with separate, database-saved conversation URLs — awaiting service approval
 - [ ] Executed evaluation, feedback, usage analytics and access controls — awaiting backend setup
