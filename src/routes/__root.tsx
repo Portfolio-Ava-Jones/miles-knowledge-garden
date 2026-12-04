@@ -13,6 +13,9 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppShell } from "@/components/miles/shell";
+import { AuthProvider } from "@/lib/miles/auth-context";
+import { Toaster } from "@/components/ui/sonner";
+import { knowledgeOptions } from "@/lib/miles/knowledge.functions";
 
 function NotFoundComponent() {
   return (
@@ -75,6 +78,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: ({context}) => context.queryClient.ensureQueryData(knowledgeOptions),
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -134,9 +138,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <AppShell>
-        <Outlet />
-      </AppShell>
+      <AuthProvider>
+        <AppShell><Outlet /></AppShell>
+        <Toaster />
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

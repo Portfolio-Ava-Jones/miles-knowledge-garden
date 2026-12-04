@@ -16,6 +16,7 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         sidebar: "text-sidebar-foreground hover:bg-sidebar-active",
+        google: "bg-google-surface text-google-foreground border border-google-border hover:bg-muted",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
@@ -23,6 +24,7 @@ const buttonVariants = cva(
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-10 rounded-md px-8",
         icon: "h-9 w-9",
+        "icon-sm": "size-8 p-0",
       },
     },
     defaultVariants: {

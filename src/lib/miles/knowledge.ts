@@ -134,9 +134,9 @@ export const documents: KnowledgeDocument[] = entries.map(
     synthetic: true,
   }),
 );
-export function searchDocuments(query: string, category = "All categories") {
+export function searchDocuments<T extends {title:string;summary:string;content:string;category:string}>(query: string, category = "All categories", corpus: T[] = documents as unknown as T[]) {
   const term = query.trim().toLowerCase();
-  return documents.filter(
+  return corpus.filter(
     (d) =>
       (category === "All categories" || d.category === category) &&
       `${d.title} ${d.summary} ${d.content} ${d.category}`.toLowerCase().includes(term),

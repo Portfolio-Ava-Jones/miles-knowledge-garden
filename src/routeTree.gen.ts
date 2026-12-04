@@ -10,19 +10,28 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as ArchitectureRouteImport } from './routes/architecture'
 import { Route as AskRouteImport } from './routes/ask'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DocumentsRouteImport } from './routes/documents'
 import { Route as EvaluationRouteImport } from './routes/evaluation'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as KnowledgeRouteImport } from './routes/knowledge'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as KnowledgeIndexRouteImport } from './routes/knowledge.index'
 import { Route as KnowledgeDocumentIdRouteImport } from './routes/knowledge.$documentId'
+import { Route as AuthenticatedChatThreadIdRouteImport } from './routes/_authenticated/chat.$threadId'
+import { Route as ApiPublicChatRouteImport } from './routes/api/public/chat'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArchitectureRoute = ArchitectureRouteImport.update({
@@ -33,6 +42,11 @@ const ArchitectureRoute = ArchitectureRouteImport.update({
 const AskRoute = AskRouteImport.update({
   id: '/ask',
   path: '/ask',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocumentsRoute = DocumentsRouteImport.update({
@@ -55,6 +69,11 @@ const KnowledgeRoute = KnowledgeRouteImport.update({
   path: '/knowledge',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -70,42 +89,66 @@ const KnowledgeDocumentIdRoute = KnowledgeDocumentIdRouteImport.update({
   path: '/$documentId',
   getParentRoute: () => KnowledgeRoute,
 } as any)
+const AuthenticatedChatThreadIdRoute =
+  AuthenticatedChatThreadIdRouteImport.update({
+    id: '/chat/$threadId',
+    path: '/chat/$threadId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const ApiPublicChatRoute = ApiPublicChatRouteImport.update({
+  id: '/api/public/chat',
+  path: '/api/public/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/architecture': typeof ArchitectureRoute
   '/ask': typeof AskRoute
+  '/auth': typeof AuthRoute
   '/documents': typeof DocumentsRoute
   '/evaluation': typeof EvaluationRoute
   '/insights': typeof InsightsRoute
   '/knowledge': typeof KnowledgeRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/knowledge/$documentId': typeof KnowledgeDocumentIdRoute
   '/knowledge/': typeof KnowledgeIndexRoute
+  '/chat/$threadId': typeof AuthenticatedChatThreadIdRoute
+  '/api/public/chat': typeof ApiPublicChatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/architecture': typeof ArchitectureRoute
   '/ask': typeof AskRoute
+  '/auth': typeof AuthRoute
   '/documents': typeof DocumentsRoute
   '/evaluation': typeof EvaluationRoute
   '/insights': typeof InsightsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/knowledge/$documentId': typeof KnowledgeDocumentIdRoute
   '/knowledge': typeof KnowledgeIndexRoute
+  '/chat/$threadId': typeof AuthenticatedChatThreadIdRoute
+  '/api/public/chat': typeof ApiPublicChatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/architecture': typeof ArchitectureRoute
   '/ask': typeof AskRoute
+  '/auth': typeof AuthRoute
   '/documents': typeof DocumentsRoute
   '/evaluation': typeof EvaluationRoute
   '/insights': typeof InsightsRoute
   '/knowledge': typeof KnowledgeRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/knowledge/$documentId': typeof KnowledgeDocumentIdRoute
   '/knowledge/': typeof KnowledgeIndexRoute
+  '/_authenticated/chat/$threadId': typeof AuthenticatedChatThreadIdRoute
+  '/api/public/chat': typeof ApiPublicChatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -113,47 +156,64 @@ export interface FileRouteTypes {
     | '/'
     | '/architecture'
     | '/ask'
+    | '/auth'
     | '/documents'
     | '/evaluation'
     | '/insights'
     | '/knowledge'
+    | '/reset-password'
     | '/settings'
     | '/knowledge/$documentId'
     | '/knowledge/'
+    | '/chat/$threadId'
+    | '/api/public/chat'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/architecture'
     | '/ask'
+    | '/auth'
     | '/documents'
     | '/evaluation'
     | '/insights'
+    | '/reset-password'
     | '/settings'
     | '/knowledge/$documentId'
     | '/knowledge'
+    | '/chat/$threadId'
+    | '/api/public/chat'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/architecture'
     | '/ask'
+    | '/auth'
     | '/documents'
     | '/evaluation'
     | '/insights'
     | '/knowledge'
+    | '/reset-password'
     | '/settings'
     | '/knowledge/$documentId'
     | '/knowledge/'
+    | '/_authenticated/chat/$threadId'
+    | '/api/public/chat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   ArchitectureRoute: typeof ArchitectureRoute
   AskRoute: typeof AskRoute
+  AuthRoute: typeof AuthRoute
   DocumentsRoute: typeof DocumentsRoute
   EvaluationRoute: typeof EvaluationRoute
   InsightsRoute: typeof InsightsRoute
   KnowledgeRoute: typeof KnowledgeRouteWithChildren
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
+  ApiPublicChatRoute: typeof ApiPublicChatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -163,6 +223,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/architecture': {
@@ -177,6 +244,13 @@ declare module '@tanstack/react-router' {
       path: '/ask'
       fullPath: '/ask'
       preLoaderRoute: typeof AskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/documents': {
@@ -207,6 +281,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KnowledgeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
@@ -228,8 +309,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KnowledgeDocumentIdRouteImport
       parentRoute: typeof KnowledgeRoute
     }
+    '/_authenticated/chat/$threadId': {
+      id: '/_authenticated/chat/$threadId'
+      path: '/chat/$threadId'
+      fullPath: '/chat/$threadId'
+      preLoaderRoute: typeof AuthenticatedChatThreadIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/public/chat': {
+      id: '/api/public/chat'
+      path: '/api/public/chat'
+      fullPath: '/api/public/chat'
+      preLoaderRoute: typeof ApiPublicChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedChatThreadIdRoute: typeof AuthenticatedChatThreadIdRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedChatThreadIdRoute: AuthenticatedChatThreadIdRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface KnowledgeRouteChildren {
   KnowledgeDocumentIdRoute: typeof KnowledgeDocumentIdRoute
@@ -247,13 +353,17 @@ const KnowledgeRouteWithChildren = KnowledgeRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   ArchitectureRoute: ArchitectureRoute,
   AskRoute: AskRoute,
+  AuthRoute: AuthRoute,
   DocumentsRoute: DocumentsRoute,
   EvaluationRoute: EvaluationRoute,
   InsightsRoute: InsightsRoute,
   KnowledgeRoute: KnowledgeRouteWithChildren,
+  ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,
+  ApiPublicChatRoute: ApiPublicChatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

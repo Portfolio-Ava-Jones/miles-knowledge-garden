@@ -27,6 +27,10 @@ import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { MilesMark } from "./brand";
 import { searchDocuments } from "@/lib/miles/knowledge";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { knowledgeOptions } from "@/lib/miles/knowledge.functions";
+import { useMilesAuth } from "@/lib/miles/auth-context";
+import { supabase } from "@/integrations/supabase/client";
 const navigation = [
   { label: "Overview", to: "/" as const, icon: LayoutDashboard },
   { label: "Ask MILES", to: "/ask" as const, icon: MessageSquare },
@@ -40,6 +44,8 @@ const navigation = [
 const AppearanceContext = createContext({ dark: false, toggle: () => {} });
 export const useAppearance = () => useContext(AppearanceContext);
 export function AppShell({ children }: { children: ReactNode }) {
+  const {data:documents}=useSuspenseQuery(knowledgeOptions);
+  const {user,profile,admin}=useMilesAuth();
   const [collapsed, setCollapsed] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [dark, setDark] = useState(false);
@@ -49,7 +55,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [organizationOpen, setOrganizationOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const active = navigation.find((n) =>
-    n.to === "/" ? pathname === "/" : pathname.startsWith(n.to),
+    n.to === "/" ? pathname === "/" : pathname.startsWith(n.to) || (n.to === '/ask' && pathname.startsWith('/chat/')),
   );
   const toggle = () => setDark((v) => !v);
   return (
@@ -245,7 +251,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               onChange={(e) => setQuery(e.target.value)}
             />
             <div className="max-h-80 overflow-y-auto">
-              {searchDocuments(query).map((d) => (
+              {searchDocuments(query, 'All categories', documents).map((d) => (
                 <Link
                   key={d.id}
                   to="/knowledge/$documentId"
@@ -260,7 +266,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   </div>
                 </Link>
               ))}
-              {searchDocuments(query).length === 0 && (
+              {searchDocuments(query, 'All categories', documents).length === 0 && (
                 <p className="py-8 text-muted-foreground text-center">No matching documents.</p>
               )}
             </div>
@@ -268,14 +274,14 @@ export function AppShell({ children }: { children: ReactNode }) {
         </Dialog>
         <Dialog open={profileOpen} onOpenChange={setProfileOpen}>
           <DialogContent>
-            <DialogTitle>Workspace visitor</DialogTitle>
+            <DialogTitle>{user ? profile?.display_name || 'Your profile' : 'Workspace visitor'}</DialogTitle>
             <DialogDescription>
-              You are viewing the synthetic Meridian demonstration workspace. Sign-in and
-              administrative access have not been configured.
+              {user ? `Signed in · ${admin ? 'Administrator' : 'Member'} access` : 'Sign in to save conversations and manage your profile.'}
             </DialogDescription>
             <Button asChild onClick={() => setProfileOpen(false)}>
-              <Link to="/settings">View settings</Link>
+              <Link to={user ? '/settings' : '/auth'}>{user ? 'View settings' : 'Sign in'}</Link>
             </Button>
+            {user && <Button variant="outline" onClick={async()=>{await supabase.auth.signOut();setProfileOpen(false);}}>Sign out</Button>}
           </DialogContent>
         </Dialog>
         <Dialog open={organizationOpen} onOpenChange={setOrganizationOpen}>

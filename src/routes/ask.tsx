@@ -1,23 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ConfigurationState, Footer, PageHeader } from "@/components/miles/common";
-import { pageHead } from "@/lib/miles/metadata";
-export const Route = createFileRoute("/ask")({
-  head: () =>
-    pageHead(
-      "Ask MILES",
-      "Grounded nonprofit knowledge assistance. Live AI and conversation history are awaiting configuration approval.",
-    ),
-  component: Ask,
-});
-function Ask() {
-  return (
-    <main className="page">
-      <PageHeader title="Ask MILES" description="Reliable answers begin with reliable sources." />
-      <ConfigurationState
-        title="Your knowledge assistant is not connected yet"
-        description="Live AI requires approval to enable usage-billed services. Separate conversations with database-saved history are selected and will be implemented after setup. MILES will not substitute scripted responses for real, source-grounded answers."
-      />
-      <Footer />
-    </main>
-  );
-}
+import {createFileRoute,Link} from '@tanstack/react-router';
+import {useMilesAuth} from '@/lib/miles/auth-context';
+import {ChatWorkspace} from '@/components/miles/chat-workspace';
+import {PageHeader} from '@/components/miles/common';
+import {Button} from '@/components/ui/button';
+import {pageHead} from '@/lib/miles/metadata';
+import {MilesMark} from '@/components/miles/brand';
+export const Route=createFileRoute('/ask')({head:()=>pageHead('Ask MILES','Ask MILES questions grounded in approved nonprofit knowledge and save separate conversations to your account.'),component:Ask});
+function Ask(){const {user,ready}=useMilesAuth();if(!ready)return <main className="page text-muted-foreground">Loading your workspace…</main>;if(user)return <ChatWorkspace/>;return <main className="page"><PageHeader title="Ask MILES" description="Reliable answers begin with reliable sources."/><div className="configuration"><MilesMark className="size-14 text-primary mx-auto mb-6"/><h2 className="text-xl font-semibold">Your knowledge, one question away.</h2><p className="text-sm text-muted-foreground leading-7 my-5">Sign in to ask MILES, keep separate conversations, and review source excerpts from the approved synthetic library.</p><Button asChild><Link to="/auth">Sign in to Ask MILES</Link></Button></div></main>;}

@@ -1,11 +1,12 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Download, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { documents } from "@/lib/miles/knowledge";
+import { knowledgeOptions } from "@/lib/miles/knowledge.functions";
 import { pageHead } from "@/lib/miles/metadata";
 import { Footer } from "@/components/miles/common";
 export const Route = createFileRoute("/knowledge/$documentId")({
-  loader: ({ params }) => {
+  loader: async ({ params, context }) => {
+    const documents = await context.queryClient.ensureQueryData(knowledgeOptions);
     const doc = documents.find((d) => d.id === params.documentId);
     if (!doc) throw notFound();
     return doc;

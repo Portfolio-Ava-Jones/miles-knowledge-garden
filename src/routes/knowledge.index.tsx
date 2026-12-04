@@ -4,7 +4,9 @@ import { ArrowUpRight, BookOpen, FileText, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Footer, PageHeader } from "@/components/miles/common";
-import { categories, documents, searchDocuments } from "@/lib/miles/knowledge";
+import { categories, searchDocuments } from "@/lib/miles/knowledge";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { knowledgeOptions } from "@/lib/miles/knowledge.functions";
 import { pageHead } from "@/lib/miles/metadata";
 export const Route = createFileRoute("/knowledge/")({
   head: () =>
@@ -15,9 +17,10 @@ export const Route = createFileRoute("/knowledge/")({
   component: KnowledgeLibrary,
 });
 function KnowledgeLibrary() {
+  const {data:documents}=useSuspenseQuery(knowledgeOptions);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All categories");
-  const results = searchDocuments(query, category);
+  const results = searchDocuments(query, category, documents);
   return (
     <main className="page">
       <PageHeader

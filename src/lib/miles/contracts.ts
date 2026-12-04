@@ -1,0 +1,10 @@
+import { z } from 'zod';
+import type { UIMessage } from 'ai';
+export const questionSchema = z.object({threadId:z.string().uuid(),question:z.string().trim().min(1).max(2000),requestKey:z.string().uuid()});
+export const documentSchema=z.object({id:z.string().max(100).optional(),title:z.string().trim().min(3).max(160),category:z.enum(['Employee Policies','Benefits','Standard Operating Procedures','Volunteer Management','Community Programs','Safety and Incident Reporting','Finance and Reimbursement','Training and Onboarding']),owner:z.string().trim().min(2).max(100),effective_date:z.string().regex(/^\d{4}-\d{2}-\d{2}$/),status:z.enum(['Draft','Approved','Archived']),summary:z.string().max(400),content:z.string().trim().min(40).max(60000)});
+export type Source={chunkId:string;documentId:string;title:string;excerpt:string;version:string;similarity:number;number:number};
+export type MilesMetadata={sources:Source[];latencyMs?:number;unsupported?:boolean;citationsValid?:boolean};
+export type MilesMessage=UIMessage<MilesMetadata>;
+export const sourceSchema=z.object({chunkId:z.string(),documentId:z.string(),title:z.string(),excerpt:z.string(),version:z.string(),similarity:z.number(),number:z.number()});
+export function splitDocument(title:string,content:string):string[]{const sections=content.replace(/\r\n/g,'\n').split(/\n\s*\n/); const chunks:string[]=[];let current=title+'\n';for(const section of sections){if(current.length+section.length>2200&&current.length>title.length+1){chunks.push(current.trim());current=title+'\n';}for(let i=0;i<section.length;i+=1800){const piece=section.slice(i,i+1800);if(current.length+piece.length>2200){chunks.push(current.trim());current=title+'\n';}current+=piece+'\n\n';}}if(current.trim().length>title.length)chunks.push(current.trim());return chunks;}
+export function validateCitations(answer:string,sources:Source[]){const cited=[...answer.matchAll(/\[(\d+)\]/g)].map(m=>Number(m[1]));const valid=cited.every(n=>sources.some(s=>s.number===n));return {valid:valid&&(cited.length>0||answer.includes('UNSUPPORTED')),cited:[...new Set(cited)],unsupported:answer.includes('UNSUPPORTED')};}

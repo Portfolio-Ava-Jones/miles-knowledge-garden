@@ -8,6 +8,20 @@
       "when": 1796367731840,
       "tag": "0000_miles_persistent_knowledge_and_activity",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796367832777,
+      "tag": "0001_atomic_indexing_and_result_review",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796368001895,
+      "tag": "0002_optional_evaluation_conversation",
+      "breakpoints": true
     }
   ]
 }

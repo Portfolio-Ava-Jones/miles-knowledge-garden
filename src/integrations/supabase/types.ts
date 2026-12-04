@@ -415,11 +415,15 @@ export type Database = {
           version: string
         }[]
       }
+      replace_knowledge_index: {
+        Args: { _chunks: Json; _document: string; _version: string }
+        Returns: undefined
+      }
       reserve_miles_request: {
         Args: {
-          _key: string
-          _question: string
-          _thread: string
+          _key?: string
+          _question?: string
+          _thread?: string
           _user: string
         }
         Returns: string
