@@ -1,57 +1,92 @@
-# MILES — Enterprise AI Knowledge Intelligence
+MILES | AI Knowledge Intelligence
 
-**Institutional knowledge. Human impact.**
+Institutional Knowledge. Human Impact.
 
-A nonprofit knowledge intelligence portfolio application for the fictional **Meridian Community Foundation**. All policy documents are synthetic and contain no real personnel or case records.
+An enterprise AI knowledge management platform designed to make organizational information more accessible, actionable, and reliable.
 
-## Current implementation
+Overview
 
-- Premium light/dark design, collapsible navigation, mobile navigation and global document search.
-- Eight named destinations: Overview, Ask MILES, Knowledge Library, Document Management, AI Evaluation, Feedback & Insights, System Architecture and Settings.
-- Twelve substantive synthetic approved documents across eight categories, including metadata, filtering, dedicated document URLs and text download.
-- Thirty evaluation cases with expected behavior and source identifiers. **All remain pending.**
-- Transparent zero/undefined activity states. No fabricated responses or scores.
+MILES is an independent reconstruction of an employee knowledge assistant I previously implemented in a professional environment.
 
-## Not implemented yet
+This edition explores how applied AI can support nonprofit organizations by reducing administrative friction, improving access to institutional knowledge, and allowing employees and volunteers to dedicate more time to their organization’s mission.
 
-Database persistence, user profiles, sign-in, role checks, document creation/editing/uploading/publishing/archiving, chunk indexing, semantic retrieval, live model calls, database-backed conversation threads, feedback recording, evaluation execution and usage analytics. These depend on service approval. User profiles are required. Conversation choices: **separate conversations with database persistence**.
+The demonstration environment uses Meridian Community Foundation, a fictional nonprofit organization.
 
-## Development
+Problem Statement
 
-```sh
-bun install
-bun run dev
-bun run test
-```
+Organizations frequently struggle with fragmented institutional knowledge, inconsistent access to policies, repetitive administrative inquiries, and dependence on management for routine information.
 
-The local preview normally runs on port 8080. Use `bun run build` for deployment outside the managed editor. The editor manages preview compilation.
+MILES addresses these challenges through a centralized knowledge platform designed around natural-language information retrieval and grounded AI responses.
 
-## Stack and organization
+Application Design and Intended Features
 
-React 19, TypeScript, TanStack Start and Router, Tailwind CSS v4, Radix primitives and Lucide. `src/styles.css` owns semantic design tokens. `src/components/miles` contains the shared shell and presentation. `src/lib/miles/knowledge.ts` is the synthetic corpus; `evaluations.ts` is the evaluation dataset. Each content route owns its metadata.
+Conversational knowledge assistant
+Centralized organizational knowledge library
+Document management workspace
+User authentication and profile management
+Conversation management
+AI evaluation workspace
+Feedback and analytics interfaces
+System architecture documentation
+Responsive enterprise interface with light and dark modes
+Technical Design
 
-## Configuration and costs
+MILES is designed around a retrieval-augmented generation (RAG) architecture, incorporating:
 
-No application secrets are needed for the current read-only phase. `.env.example` documents future configuration names without values. Do not expose server secrets through `VITE_` variables. Lovable provisions Cloud settings and the AI Gateway key when services are approved.
+Document ingestion and indexing
+Semantic search and contextual retrieval
+AI-generated responses grounded in organizational documents
+Source attribution and citation validation
+Persistent data storage
+Role-based access controls
+AI evaluation and feedback mechanisms
+The application is developed using Lovable and its supported cloud infrastructure.
 
-Cloud resources and AI usage consume workspace credits. Applicable free allowances depend on workspace plan; do not treat them as unlimited free service. Get owner approval before activation.
+Responsible AI
 
-## Planned data schema and architecture
+The platform is designed to prioritize:
 
-See `docs/architecture.md`. The UI currently reads bundled synthetic documents; this is not a database or RAG implementation. The planned AI pipeline will use server-side calls, approved-source retrieval and validated citations. Semantic retrieval is planned using the default embeddings model and its native vector size, subject to confirmed workspace availability.
+Grounded responses over unsupported assumptions
+Transparent source attribution
+Organizational data privacy
+Appropriate user access controls
+Human oversight
+Documented system limitations
+Measurable AI evaluation
+My Contributions
 
-## Evaluation and testing
+I defined the product vision, system requirements, application architecture requirements, organizational workflows, knowledge management structure, responsible AI requirements, evaluation methodology, and visual design direction.
 
-```sh
-bunx vitest run src/lib/miles/knowledge.test.ts src/test/app-routing.test.tsx --maxWorkers=2
-```
+I utilized AI-assisted development through Lovable to translate these requirements into an application, directing implementation decisions and technical priorities.
 
-Tests check library size, synthetic markers, metadata, category coverage, filtering, evaluation count and pending states. The thirty AI questions are a dataset, not executed AI tests. Future evaluation must store retrieval and citation checks separately from human correctness review. No accuracy claims are made.
+Live Demonstration
 
-## AI-assisted development
+https://miles-knowledge-garden.lovable.app/
 
-The interface, fictional corpus and test dataset were drafted with an AI coding assistant from the supplied product brief. Automated tests and browser checks validate the initial experience; they do not validate policy legality, production security or model performance. Synthetic policies need human review before any real organizational use.
+Authentication is required to access the conversational assistant.
 
-## Known limitations
+PProject Status
 
-Substring search is not semantic retrieval. Themes are session-only. Administrative screens are read-only and explicitly identify missing services. There are no production certifications, external provider guarantees or persisted usage records. The application is not yet a completed live AI platform.
+Active portfolio prototype — Phase 1.
+
+The current release focuses on the application interface, navigation, synthetic knowledge library, document search, and organizational workflows.
+
+The following capabilities are planned for Phase 2 and are not yet implemented or verified:
+
+Live AI model integration
+Semantic retrieval and document indexing
+Database persistence
+Authentication and role-based permissions
+Persistent conversation history
+Automated AI evaluation
+Usage analytics and feedback recording
+Further development is pending cloud infrastructure activation and functional validation.
+
+
+Disclaimer
+
+All organizational documents, policies, and demonstration data are synthetic. Meridian Community Foundation is fictional. No actual employee or nonprofit records are used.
+
+Created by Ava Jones.
+
+
