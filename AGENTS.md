@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep shared navigation and appearance in the root AppShell; each content destination gets a real TanStack route and its own metadata so navigation and previews remain accurate.
+- Keep synthetic knowledge and evaluation cases in browser-safe modules, separate from future server-only retrieval and model handlers, to prevent secrets crossing the client boundary.
+- Until service approval, expose read-only synthetic data and explicit configuration-required states; never simulate persisted records, AI responses or executed metrics.
+- Implement selected conversation history as database-owned threads with dedicated parameterized URLs; route identity must scope messages to prevent cross-thread leakage.
